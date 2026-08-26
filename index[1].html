@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk Kamu ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                #0f0c29,
+                #302b63,
+                #24243e
+            );
+            color: white;
+        }
+
+        /* =========================
+           HALAMAN PEMBUKA
+        ========================= */
+
+        #opening {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            background: linear-gradient(
+                135deg,
+                #0f0c29,
+                #302b63
+            );
+
+            z-index: 999;
+            transition: 1s;
+        }
+
+        #opening h1 {
+            font-size: 35px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        #opening p {
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .open-btn {
+            padding: 15px 35px;
+
+            border: none;
+            border-radius: 50px;
+
+            background: white;
+            color: #302b63;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+
+            box-shadow:
+                0 0 15px white,
+                0 0 30px white;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            width: 90%;
+            max-width: 500px;
+
+            padding: 40px 30px;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.1);
+
+            border: 1px solid rgba(255,255,255,0.2);
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.4);
+        }
+
+
+        /* =========================
+           ICON LOVE
+        ========================= */
+
+        .heart-main {
+            font-size: 80px;
+
+            animation:
+                heartbeat 1.5s infinite;
+        }
+
+
+        /* =========================
+           JUDUL
+        ========================= */
+
+        h1 {
+            margin: 15px 0;
+
+            font-size: 32px;
+        }
+
+
+        /* =========================
+           TEXT KETIK
+        ========================= */
+
+        #typing {
+            min-height: 100px;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .secret-btn {
+            margin-top: 25px;
+
+            padding: 12px 25px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            background: white;
+
+            color: #302b63;
+
+            transition: 0.3s;
+        }
+
+        .secret-btn:hover {
+            transform: scale(1.08);
+
+            box-shadow:
+                0 0 15px white;
+        }
+
+
+        /* =========================
+           PESAN RAHASIA
+        ========================= */
+
+        #secret {
+            display: none;
+
+            margin-top: 25px;
+
+            line-height: 1.8;
+
+            animation: muncul 1s;
+        }
+
+
+        /* =========================
+           HATI JATUH
+        ========================= */
+
+        .heart {
+            position: fixed;
+
+            top: -50px;
+
+            pointer-events: none;
+
+            animation:
+                fall linear forwards;
+        }
+
+
+        /* =========================
+           BINTANG
+        ========================= */
+
+        .star {
+            position: fixed;
+
+            width: 3px;
+            height: 3px;
+
+            background: white;
+
+            border-radius: 50%;
+
+            animation:
+                twinkle 2s infinite alternate;
+        }
+
+
+        /* =========================
+           ANIMASI
+        ========================= */
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+        }
+
+
+        @keyframes muncul {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+
+        }
+
+
+        @keyframes fall {
+
+            from {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 1;
+            }
+
+            to {
+
+                transform:
+                    translateY(110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+
+        }
+
+
+        @keyframes twinkle {
+
+            from {
+                opacity: 0.2;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =========================
+           RESPONSIVE HP
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            #opening h1 {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .heart-main {
+                font-size: 65px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            #typing {
+                font-size: 16px;
+            }
+
+        }
+
+    
+        /* =========================
+           TOMBOL MUSIK
+        ========================= */
+        .music-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.9);
+            color: #302b63;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.08);
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- MUSIK LATAR -->
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" class="music-btn" onclick="toggleMusic()" aria-label="Kontrol musik">
+        🔊 Musik
+    </button>
+
+
+
+    <!-- =========================
+         HALAMAN PEMBUKA
+    ========================== -->
+
+    <div id="opening">
+
+        <h1>
+            💌 Ada Pesan Untukmu
+        </h1>
+
+        <p>
+            Klik tombol di bawah untuk membukanya...
+        </p>
+
+        <button
+            class="open-btn"
+            onclick="openWebsite()">
+
+            Buka Pesan ❤️
+
+        </button>
+
+    </div>
+
+
+
+    <!-- =========================
+         ISI WEBSITE
+    ========================== -->
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="heart-main">
+                ❤️
+            </div>
+
+
+            <h1>
+                Untuk Kamu
+            </h1>
+
+
+            <div id="typing"></div>
+
+
+            <button
+                class="secret-btn"
+                onclick="showSecret()">
+
+                Ada Pesan Rahasia 👀
+
+            </button>
+
+
+            <div id="secret">
+
+                <p>
+
+                    Terima kasih sudah menjadi
+                    teman virtualku,yaa walaupun kita jarang ngobrol tapii aku udah anggap kalian kayak sahabatku sendirii kok👉👈
+
+                    Semoga hari-harimu selalu
+                    dipenuhi kebahagiaan,
+                    dan hal-hal baik.
+
+                    ✨
+
+                </p>
+
+                <br>
+
+                <h2>
+                    Tetap tersenyum ya! 🌷
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+
+        /* =========================
+           BUKA WEBSITE
+        ========================== */
+
+        function openWebsite() {
+
+            const opening =
+                document.getElementById("opening");
+
+
+            opening.style.opacity = "0";
+
+
+            setTimeout(function() {
+
+                opening.style.display = "none";
+
+            }, 1000);
+
+
+            typingEffect();
+
+            createStars();
+
+
+            setInterval(
+                createHeart,
+                500
+            );
+
+        }
+
+
+
+        /* =========================
+           ANIMASI KETIK
+        ========================== */
+
+        const text =
+        "Aku cuma ingin mengatakan satu hal... semoga kamu selalu bahagia, selalu kuat, dan jangan pernah berhenti mengejar hal-hal yang kamu impikan, dan tetep semangat yah✨";
+
+
+        let index = 0;
+
+
+        function typingEffect() {
+
+            if (index < text.length) {
+
+                document.getElementById(
+                    "typing"
+                ).innerHTML +=
+                    text.charAt(index);
+
+
+                index++;
+
+
+                setTimeout(
+                    typingEffect,
+                    45
+                );
+
+            }
+
+        }
+
+
+
+        /* =========================
+           PESAN RAHASIA
+        ========================== */
+
+        function showSecret() {
+
+            document.getElementById(
+                "secret"
+            ).style.display = "block";
+
+
+            for (
+                let i = 0;
+                i < 50;
+                i++
+            ) {
+
+                createHeart();
+
+            }
+
+        }
+
+
+
+        /* =========================
+           MEMBUAT HATI
+        ========================== */
+
+        function createHeart() {
+
+            const heart =
+                document.createElement("div");
+
+
+            heart.className =
+                "heart";
+
+
+            const hearts = [
+
+                "❤️",
+                "💖",
+                "💕",
+                "💗",
+                "💓",
+                "💞"
+
+            ];
+
+
+            heart.innerHTML =
+                hearts[
+                    Math.floor(
+                        Math.random()
+                        * hearts.length
+                    )
+                ];
+
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+
+            heart.style.fontSize =
+                Math.random() * 20
+                + 15
+                + "px";
+
+
+            heart.style.animationDuration =
+                Math.random() * 3
+                + 3
+                + "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+
+            setTimeout(function() {
+
+                heart.remove();
+
+            }, 6000);
+
+        }
+
+
+
+        /* =========================
+           MEMBUAT BINTANG
+        ========================== */
+
+        function createStars() {
+
+            for (
+                let i = 0;
+                i < 100;
+                i++
+            ) {
+
+                const star =
+                    document.createElement("div");
+
+
+                star.className =
+                    "star";
+
+
+                star.style.left =
+                    Math.random()
+                    * 100
+                    + "vw";
+
+
+                star.style.top =
+                    Math.random()
+                    * 100
+                    + "vh";
+
+
+                star.style.animationDelay =
+                    Math.random()
+                    * 2
+                    + "s";
+
+
+                document.body.appendChild(
+                    star
+                );
+
+            }
+
+        }
+
+    
+        /* =========================
+           MUSIK
+        ========================= */
+        const music = document.getElementById("bgMusic");
+        const musicBtn = document.getElementById("musicBtn");
+
+        function startMusic() {
+            music.play().then(function() {
+                musicBtn.innerHTML = "🔊 Musik";
+            }).catch(function() {
+                musicBtn.innerHTML = "🔇 Musik";
+            });
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                musicBtn.innerHTML = "🔊 Musik";
+            } else {
+                music.pause();
+                musicBtn.innerHTML = "🔇 Musik";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
